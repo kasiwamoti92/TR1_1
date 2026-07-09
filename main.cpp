@@ -1,20 +1,18 @@
 #include <Novice.h>
 #define _USE_MATH_DEFINES
 #include <math.h>
+#include "Vector.h"
 
-const char kWindowTitle[] = "LC1C_11_サノ_ヒロト_タイトル";
-
-typedef struct Vector2 {
-	float x;
-	float y;
-}Vector2;
-
-typedef struct Vector2Int {
-	int x;
-	int y;
-}Vector2Int;
+#ifdef USE_IMGUI
+#include <imgui.h>
+#endif
 
 
+
+const char kWindowTitle[] = "パーリンノイズ";
+
+const int kWindowWidth = 1280;//ウィンドウの幅
+const int kWindowHeigh = 720;//ウィンドウの高さ
 const int kBlockSize = 16;
 const Vector2Int mapSize = { 80,45 };
 
@@ -67,7 +65,6 @@ float Noise(Vector2 pos) {
 }
 
 // シード値で置換テーブルを初期化
-
 void InitPermutation(unsigned int seed) {
 	srand(seed);
 
@@ -115,14 +112,15 @@ float fBm(Vector2 pos, int octaves) {
 int WINAPI WinMain(_In_ HINSTANCE, _In_opt_ HINSTANCE, _In_ LPSTR, _In_ int) {
 
 	// ライブラリの初期化
-	Novice::Initialize(kWindowTitle, 1280, 720);
+	Novice::Initialize(kWindowTitle, kWindowWidth, kWindowHeigh);
 
 	// キー入力結果を受け取る箱
 	char keys[256] = { 0 };
 	char preKeys[256] = { 0 };
 
-	unsigned int seed = 993022;  // シード値
+	unsigned int seed = 998877;  // シード値
 	InitPermutation(seed);
+
 
 	// ウィンドウの×ボタンが押されるまでループ
 	while (Novice::ProcessMessage() == 0) {
@@ -149,6 +147,15 @@ int WINAPI WinMain(_In_ HINSTANCE, _In_opt_ HINSTANCE, _In_ LPSTR, _In_ int) {
 		/// ↓描画処理ここから
 		///
 
+		
+#ifdef USE_IMGUI
+		/*ImGui::Begin("a");
+		
+		if (ImGui::Button("shuffle")) {
+			
+		};
+		ImGui::End();*/
+#endif 
 
 		
 		
