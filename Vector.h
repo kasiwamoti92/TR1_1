@@ -5,6 +5,7 @@ typedef struct Vector2 {
 	float y;
 }Vector2;
 
+
 typedef struct Vector2Int {
 	int x;
 	int y;
